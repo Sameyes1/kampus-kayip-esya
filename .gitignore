@@ -1,0 +1,17 @@
+# Bağımlılıklar
+node_modules/
+
+# Derleme çıktıları
+dist/
+build/
+coverage/
+
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+
+# Günlükler ve işletim sistemi dosyaları
+*.log
+.DS_Store
+Thumbs.db
