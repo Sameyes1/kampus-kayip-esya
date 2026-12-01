@@ -1,6 +1,6 @@
 // Express uygulaması. Testlerde Supertest ile kullanılabilmesi için
 // sunucuyu başlatmadan (listen etmeden) dışa aktarılır.
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
