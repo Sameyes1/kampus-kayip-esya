@@ -23,6 +23,13 @@ function publicUser(u) {
 async function register(req, res) {
   const { name, email, password } = req.body;
 
+  // ALLOWED_EMAIL_DOMAIN tanımlıysa yalnızca o alan adıyla kayıt olunabilir.
+  // Boş bırakılırsa kısıtlama uygulanmaz.
+  const domain = (process.env.ALLOWED_EMAIL_DOMAIN || '').trim().toLowerCase();
+  if (domain && !email.toLowerCase().endsWith('@' + domain)) {
+    throw httpError(400, `Yalnızca @${domain} uzantılı e-posta ile kayıt olunabilir`);
+  }
+
   const exists = await pool.query('SELECT 1 FROM users WHERE email = $1', [email]);
   if (exists.rowCount > 0) throw httpError(400, 'Bu e-posta zaten kayıtlı');
 

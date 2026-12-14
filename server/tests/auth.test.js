@@ -1,4 +1,5 @@
 process.env.JWT_SECRET = 'test-secret';
+process.env.ALLOWED_EMAIL_DOMAIN = 'kampus.edu.tr';
 
 jest.mock('../src/db/pool', () => ({ query: jest.fn(), connect: jest.fn() }));
 jest.mock('bcrypt', () => ({ hash: jest.fn(), compare: jest.fn() }));
@@ -25,6 +26,28 @@ describe('Kimlik doğrulama', () => {
       .post('/api/auth/register')
       .send({ name: 'Ayşe', email: 'a@kampus.edu.tr', password: '123' });
     expect(res.status).toBe(400);
+  });
+
+  test('kampüs dışı e-posta ile kayıt 400 döner ve veritabanına gidilmez', async () => {
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ name: 'Ayşe', email: 'ayse@gmail.com', password: 'sifre1234' });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toContain('@kampus.edu.tr');
+    expect(pool.query).not.toHaveBeenCalled();
+  });
+
+  test('alan adı kısıtı tanımlı değilse her e-posta ile kayıt olunabilir', async () => {
+    delete process.env.ALLOWED_EMAIL_DOMAIN;
+    pool.query
+      .mockResolvedValueOnce({ rowCount: 0, rows: [] })
+      .mockResolvedValueOnce({ rows: [{ id: 6, name: 'Can', email: 'can@gmail.com', role: 'user' }] });
+    bcrypt.hash.mockResolvedValue('hashli-sifre');
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ name: 'Can', email: 'can@gmail.com', password: 'sifre1234' });
+    expect(res.status).toBe(201);
+    process.env.ALLOWED_EMAIL_DOMAIN = 'kampus.edu.tr';
   });
 
   test('kayıtlı e-posta ile tekrar kayıt 400 döner', async () => {
