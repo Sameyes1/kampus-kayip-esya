@@ -7,3 +7,9 @@ export function formatDate(value) {
 
 export const TYPE_LABELS = { kayip: 'Kayıp', bulundu: 'Bulundu' }
 export const STATUS_LABELS = { acik: 'Açık', teslim_edildi: 'Teslim edildi' }
+
+// ISO zaman damgasını yerel saate göre 'GG.AA.YYYY' olarak gösterir.
+export function formatDateTime(value) {
+  if (!value) return ''
+  return new Date(value).toLocaleDateString('tr-TR')
+}
