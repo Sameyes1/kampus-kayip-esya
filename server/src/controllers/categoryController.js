@@ -3,7 +3,10 @@ const { httpError } = require('../middleware/error');
 
 // GET /api/categories → 200
 async function list(req, res) {
-  const { rows } = await pool.query('SELECT id, name FROM categories ORDER BY name');
+  const { rows } = await pool.query(
+    // "Diğer" her zaman listenin sonunda görünsün; kalanlar alfabetik sıralanır.
+    "SELECT id, name FROM categories ORDER BY (name = 'Diğer'), name"
+  );
   res.json({ data: rows });
 }
 
