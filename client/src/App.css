@@ -9,12 +9,12 @@
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
-.brand { font-weight: 700; color: var(--primary); text-decoration: none; font-size: 1.1rem; }
+.brand { font-weight: 700; color: var(--link); text-decoration: none; font-size: 1.1rem; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .site-header nav a { color: var(--text); text-decoration: none; padding: 0.25rem 0; }
-.site-header nav a.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+.site-header nav a.active { color: var(--link); border-bottom: 2px solid var(--link); }
 .who { color: var(--muted); display: inline-flex; align-items: center; gap: 0.4rem; }
-.badge { background: #e8f0fe; color: var(--primary-dark); border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; }
+.badge { background: var(--badge-bg); color: var(--badge-text); border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; }
 
 /* Sayfa iskeleti */
 .container { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem; }
@@ -32,11 +32,11 @@ input, select, textarea {
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: #fff;
+  background: var(--input-bg);
   color: inherit;
 }
 input[aria-invalid='true'] { border-color: var(--danger); }
-:focus-visible { outline: 3px solid #9ec1ff; outline-offset: 1px; }
+:focus-visible { outline: 3px solid #5b8fe8; outline-offset: 1px; }
 
 .btn {
   margin-top: 1rem;
@@ -52,7 +52,7 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .btn:hover:not(:disabled) { background: var(--primary-dark); }
 .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 .btn-ghost { margin: 0; background: transparent; color: var(--text); border: 1px solid var(--border); padding: 0.3rem 0.75rem; }
-.btn-ghost:hover:not(:disabled) { background: var(--bg); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface-2); }
 
 .alert { background: var(--danger-bg); color: var(--danger); border-radius: 6px; padding: 0.6rem 0.8rem; margin: 0.75rem 0 0; }
 .field-error { color: var(--danger); font-size: 0.85rem; margin: 0; }
@@ -87,12 +87,12 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .item-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
 .item-title { margin: 0.5rem 0; font-size: 1.1rem; }
 .item-title a { color: var(--text); text-decoration: none; }
-.item-title a:hover { color: var(--primary); text-decoration: underline; }
+.item-title a:hover { color: var(--link); text-decoration: underline; }
 .item-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
 .tag { font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 0.1rem 0.6rem; background: var(--bg); color: var(--muted); }
-.tag-kayip { background: #fdecea; color: #b42318; }
-.tag-bulundu { background: #e6f4ea; color: #1e7d32; }
-.tag-teslim_edildi { background: #eceff3; color: #4a5565; }
+.tag-kayip { background: var(--danger-bg); color: var(--danger); }
+.tag-bulundu { background: var(--success-bg); color: var(--success-text); }
+.tag-teslim_edildi { background: var(--neutral-bg); color: var(--neutral-text); }
 .item-meta { margin: 0; display: grid; gap: 0.15rem; font-size: 0.9rem; }
 .item-meta div { display: flex; gap: 0.5rem; }
 .item-meta dt { color: var(--muted); min-width: 4.5rem; }
@@ -116,12 +116,12 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .detail-meta div { display: flex; gap: 0.75rem; }
 .detail-meta dt { color: var(--muted); min-width: 6.5rem; }
 .detail-meta dd { margin: 0; }
-.handover-box { background: #eef6ee; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1rem; }
+.handover-box { background: var(--success-bg); border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1rem; }
 .handover-box h2 { margin: 0 0 0.25rem; font-size: 1rem; }
 .handover-box p { margin: 0.25rem 0; }
 .detail-actions { margin-top: 1.25rem; display: flex; gap: 0.75rem; }
-.btn-danger { background: var(--danger); }
-.btn-danger:hover:not(:disabled) { background: #8f1c12; }
+.btn-danger { background: var(--danger-solid); }
+.btn-danger:hover:not(:disabled) { background: var(--danger-solid-dark); }
 
 /* İlan formu */
 .form-card { max-width: 640px; margin: 0 auto; }

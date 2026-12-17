@@ -1,18 +1,57 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
+  /* Koyu tema: lacivert zemin, çerçeveli kartlar, tek mavi vurgu rengi */
+  color-scheme: dark;
+  --bg: #0e131b;
+  --surface: #151b25;
+  --surface-2: #1b2330;
+  --border: #263041;
+  --text: #e6eaf1;
+  --muted: #8e99ab;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --link: #7db1ff;
+  --input-bg: #0f151e;
+  --danger: #ff8f84;
+  --danger-bg: #3a1d1f;
+  --danger-solid: #c9372c;
+  --danger-solid-dark: #a52b22;
+  --success-text: #6fd08c;
+  --success-bg: #17301f;
+  --badge-bg: #1e2f52;
+  --badge-text: #a9c8ff;
+  --neutral-bg: #232c3a;
+  --neutral-text: #aab4c4;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
   --bg: #f4f6f9;
   --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --border: #d5dbe3;
   --text: #1c2430;
   --muted: #5b6676;
   --primary: #1f6feb;
   --primary-dark: #1859bf;
+  --link: #1859bf;
+  --input-bg: #ffffff;
   --danger: #b42318;
   --danger-bg: #fdecea;
-  --border: #d5dbe3;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  line-height: 1.5;
+  --danger-solid: #b42318;
+  --danger-solid-dark: #8f1c12;
+  --success-text: #1e7d32;
+  --success-bg: #e6f4ea;
+  --badge-bg: #e8f0fe;
+  --badge-text: #1859bf;
+  --neutral-bg: #eceff3;
+  --neutral-text: #4a5565;
 }
+
+a { color: var(--link); }
 
 body {
   margin: 0;
