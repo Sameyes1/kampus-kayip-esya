@@ -18,6 +18,7 @@ export default function Layout() {
           {user ? (
             <>
               <NavLink to="/" end>İlanlar</NavLink>
+              <NavLink to="/items/new">İlan ver</NavLink>
               <span className="who">
                 {user.name}
                 {user.role === 'admin' && <span className="badge">Yönetici</span>}
