@@ -88,6 +88,7 @@ export default function ItemDetail() {
 
       {canManage && (
         <div className="detail-actions">
+          <Link to={`/items/${id}/edit`} className="btn">Düzenle</Link>
           <button type="button" className="btn btn-danger" onClick={handleDelete} disabled={busy}>
             {busy ? 'Siliniyor…' : 'İlanı sil'}
           </button>
