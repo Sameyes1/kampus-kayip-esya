@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
+import ThemeToggle from './ThemeToggle'
 
 export default function Layout() {
   const { user, logout } = useAuth()
@@ -31,6 +32,7 @@ export default function Layout() {
               <NavLink to="/register">Kayıt ol</NavLink>
             </>
           )}
+          <ThemeToggle />
         </nav>
       </header>
       <main className="container">
