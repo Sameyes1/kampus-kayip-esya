@@ -8,6 +8,7 @@ const cors = require('cors');
 const authRoutes = require('./routes/auth');
 const categoryRoutes = require('./routes/categories');
 const itemRoutes = require('./routes/items');
+const adminRoutes = require('./routes/admin');
 const { notFound, errorHandler } = require('./middleware/error');
 
 const app = express();
@@ -20,6 +21,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/items', itemRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
