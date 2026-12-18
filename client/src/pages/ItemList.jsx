@@ -3,7 +3,19 @@ import { useSearchParams } from 'react-router-dom'
 import { api } from '../api'
 import ItemCard from '../components/ItemCard'
 
-const PAGE_SIZE = 6
+// Kullanıcı sayfa başına kaç ilan görmek istediğini seçebilir (sunucu en fazla 50'ye izin verir).
+const PAGE_SIZES = [6, 12, 24, 48]
+const DEFAULT_PAGE_SIZE = 12
+
+// Son seçilen sayfa boyutu tarayıcıda hatırlanır.
+function storedPageSize() {
+  try {
+    const value = Number(localStorage.getItem('pageSize'))
+    return PAGE_SIZES.includes(value) ? value : DEFAULT_PAGE_SIZE
+  } catch {
+    return DEFAULT_PAGE_SIZE
+  }
+}
 
 export default function ItemList() {
   // Arama, filtre ve sayfa bilgisi adres çubuğunda tutulur:
@@ -14,6 +26,8 @@ export default function ItemList() {
   const type = searchParams.get('type') || ''
   const status = searchParams.get('status') || ''
   const page = Math.max(parseInt(searchParams.get('page'), 10) || 1, 1)
+  const limitParam = Number(searchParams.get('limit'))
+  const limit = PAGE_SIZES.includes(limitParam) ? limitParam : storedPageSize()
 
   const [categories, setCategories] = useState([])
   const [result, setResult] = useState({ key: null, data: null, error: '' })
@@ -25,7 +39,7 @@ export default function ItemList() {
   if (type) query.set('type', type)
   if (status) query.set('status', status)
   query.set('page', page)
-  query.set('limit', PAGE_SIZE)
+  query.set('limit', limit)
   const queryString = query.toString()
 
   useEffect(() => {
@@ -55,6 +69,16 @@ export default function ItemList() {
 
   // Filtre veya aramada başa dönülür; sayfa değişiminde sadece page güncellenir.
   const setFilter = (key) => (e) => updateParams({ [key]: e.target.value, page: '' })
+
+  function handlePageSize(e) {
+    const value = e.target.value
+    try {
+      localStorage.setItem('pageSize', value)
+    } catch {
+      /* depolama kapalıysa seçim yalnızca adres çubuğunda kalır */
+    }
+    updateParams({ limit: value, page: '' })
+  }
 
   function handleSearch(e) {
     e.preventDefault()
@@ -102,6 +126,12 @@ export default function ItemList() {
               <option value="">Hepsi</option>
               <option value="acik">Açık</option>
               <option value="teslim_edildi">Teslim edildi</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="limit">Sayfa başına</label>
+            <select id="limit" value={limit} onChange={handlePageSize}>
+              {PAGE_SIZES.map((n) => <option key={n} value={n}>{n} ilan</option>)}
             </select>
           </div>
           {hasFilters && (

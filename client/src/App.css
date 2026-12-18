@@ -17,7 +17,7 @@
 .badge { background: var(--badge-bg); color: var(--badge-text); border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; }
 
 /* Sayfa iskeleti */
-.container { flex: 1; width: 100%; max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem; }
+.container { flex: 1; width: 100%; max-width: 1400px; margin: 0 auto; padding: 1.25rem 1rem; }
 .site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1rem; }
 
 /* Kart ve formlar */
@@ -83,7 +83,7 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 
 /* İlan kartları */
 .result-count { color: var(--muted); }
-.item-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.item-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .item-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; }
 .item-title { margin: 0.5rem 0; font-size: 1.1rem; }
 .item-title a { color: var(--text); text-decoration: none; }
@@ -102,14 +102,9 @@ input[aria-invalid='true'] { border-color: var(--danger); }
 .pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.25rem; }
 .pagination .btn { margin-top: 0; }
 
-@media (min-width: 640px) {
-  .item-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (min-width: 900px) {
-  .item-grid { grid-template-columns: repeat(3, 1fr); }
-}
 
 /* İlan detay sayfası */
+.detail { max-width: 860px; margin: 0 auto; }
 .detail h1 { margin: 0.5rem 0; }
 .detail-description { white-space: pre-wrap; overflow-wrap: anywhere; }
 .detail-meta { display: grid; gap: 0.4rem; margin: 1rem 0; }
