@@ -88,17 +88,17 @@ async function create(req, res) {
 // Yalnızca ilan sahibi veya admin değiştirebilir/silebilir; aksi halde 403.
 async function loadOwned(req) {
   const id = Number(req.params.id);
-  const { rows } = await pool.query('SELECT id, user_id FROM items WHERE id = $1', [id]);
+  const { rows } = await pool.query('SELECT id, user_id, title FROM items WHERE id = $1', [id]);
   if (!rows[0]) throw httpError(404, 'İlan bulunamadı');
   if (req.user.role !== 'admin' && rows[0].user_id !== req.user.id) {
     throw httpError(403, 'Bu ilan üzerinde yetkiniz yok');
   }
-  return id;
+  return { id, title: rows[0].title };
 }
 
 // PUT /api/items/:id → 200 / 403 / 404 (durum alanı buradan değiştirilemez; teslim için /handover kullanılır)
 async function update(req, res) {
-  const id = await loadOwned(req);
+  const { id } = await loadOwned(req);
   const { category_id, type, title, description = '', location, event_date } = req.body;
 
   const cat = await pool.query('SELECT 1 FROM categories WHERE id = $1', [category_id]);
@@ -119,9 +119,9 @@ async function update(req, res) {
 
 // DELETE /api/items/:id → 204 / 403 / 404
 async function remove(req, res) {
-  const id = await loadOwned(req);
+  const { id, title } = await loadOwned(req);
   await pool.query('DELETE FROM items WHERE id = $1', [id]);
-  events.emit('item:deleted', { id });
+  events.emit('item:deleted', { id, title });
   res.status(204).end();
 }
 
@@ -136,11 +136,11 @@ async function handover(req, res) {
     await client.query('BEGIN');
 
     // FOR UPDATE: aynı eşyanın iki kez teslim edilmesini engeller.
-    const item = await client.query('SELECT status FROM items WHERE id = $1 FOR UPDATE', [id]);
+    const item = await client.query('SELECT title, status FROM items WHERE id = $1 FOR UPDATE', [id]);
     if (!item.rows[0]) throw httpError(404, 'İlan bulunamadı');
     if (item.rows[0].status === 'teslim_edildi') throw httpError(400, 'Bu eşya zaten teslim edilmiş');
 
-    const receiver = await client.query('SELECT 1 FROM users WHERE id = $1', [receiver_id]);
+    const receiver = await client.query('SELECT name FROM users WHERE id = $1', [receiver_id]);
     if (receiver.rowCount === 0) throw httpError(400, 'Teslim alan kullanıcı bulunamadı');
 
     const { rows } = await client.query(
@@ -152,7 +152,12 @@ async function handover(req, res) {
     await client.query(`UPDATE items SET status = 'teslim_edildi', updated_at = NOW() WHERE id = $1`, [id]);
     await client.query('COMMIT');
 
-    events.emit('item:handover', rows[0]);
+    // Yönetici panosu için ilan başlığı ve alıcı adı da olaya eklenir.
+    events.emit('item:handover', {
+      ...rows[0],
+      title: item.rows[0].title,
+      receiver_name: receiver.rows[0].name,
+    });
     res.status(201).json(rows[0]);
   } catch (err) {
     await client.query('ROLLBACK');
