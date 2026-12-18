@@ -20,6 +20,7 @@ export default function Layout() {
             <>
               <NavLink to="/" end>İlanlar</NavLink>
               <NavLink to="/items/new">İlan ver</NavLink>
+              {user.role === 'admin' && <NavLink to="/admin">Pano</NavLink>}
               <span className="who">
                 {user.name}
                 {user.role === 'admin' && <span className="badge">Yönetici</span>}
