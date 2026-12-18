@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
+import AdminDashboard from './pages/AdminDashboard'
 import ItemDetail from './pages/ItemDetail'
 import ItemForm from './pages/ItemForm'
 import ItemList from './pages/ItemList'
@@ -21,6 +22,9 @@ export default function App() {
             <Route path="/items/new" element={<ItemForm />} />
             <Route path="/items/:id" element={<ItemDetail />} />
             <Route path="/items/:id/edit" element={<ItemForm />} />
+          </Route>
+          <Route element={<ProtectedRoute roles={['admin']} />}>
+            <Route path="/admin" element={<AdminDashboard />} />
           </Route>
           <Route path="*" element={<p className="status">Sayfa bulunamadı.</p>} />
         </Route>
