@@ -5,6 +5,7 @@ jest.mock('../src/db/pool', () => ({ query: jest.fn(), connect: jest.fn() }));
 const request = require('supertest');
 const pool = require('../src/db/pool');
 const app = require('../src/app');
+const events = require('../src/events');
 const { tokenFor, admin, ayse } = require('./helpers');
 
 const auth = (u) => ({ Authorization: `Bearer ${tokenFor(u)}` });
@@ -30,8 +31,8 @@ beforeEach(() => jest.resetAllMocks());
 describe('Teslim kaydı', () => {
   test('admin açık bir ilanı teslim edebilir: kayıt eklenir, durum güncellenir, işlem onaylanır', async () => {
     const client = mockClient([
-      ['SELECT status FROM items', { rows: [{ status: 'acik' }] }],
-      ['SELECT 1 FROM users', { rowCount: 1, rows: [{}] }],
+      ['SELECT title, status FROM items', { rows: [{ title: 'Siyah cüzdan', status: 'acik' }] }],
+      ['SELECT name FROM users', { rowCount: 1, rows: [{ name: 'Ayşe Öğrenci' }] }],
       ['INSERT INTO handovers', { rows: [{ id: 1, item_id: 5, receiver_id: 2, admin_id: 1 }] }],
     ]);
 
@@ -45,7 +46,7 @@ describe('Teslim kaydı', () => {
   });
 
   test('zaten teslim edilmiş ilan 400 döner ve işlem geri alınır', async () => {
-    const client = mockClient([['SELECT status FROM items', { rows: [{ status: 'teslim_edildi' }] }]]);
+    const client = mockClient([['SELECT title, status FROM items', { rows: [{ title: 'Siyah cüzdan', status: 'teslim_edildi' }] }]]);
 
     const res = await request(app).post('/api/items/5/handover').set(auth(admin)).send({ receiver_id: 2 });
 
@@ -62,7 +63,7 @@ describe('Teslim kaydı', () => {
   });
 
   test('olmayan teslim alan kullanıcı 400 döner ve kayıt eklenmez', async () => {
-    const client = mockClient([['SELECT status FROM items', { rows: [{ status: 'acik' }] }]]);
+    const client = mockClient([['SELECT title, status FROM items', { rows: [{ title: 'Siyah cüzdan', status: 'acik' }] }]]);
     const res = await request(app).post('/api/items/5/handover').set(auth(admin)).send({ receiver_id: 77 });
     expect(res.status).toBe(400);
     expect(ran(client, 'INSERT INTO handovers')).toBe(false);
@@ -99,5 +100,24 @@ describe('Yönetici kullanıcı araması', () => {
     expect(sql).not.toContain('password_hash');
     expect(sql).not.toContain('ayse');
     expect(params).toEqual(['%ayse%']);
+  });
+});
+
+describe('Teslim olayı', () => {
+  test('teslim sonrası panoya ilan başlığı ve alıcı adıyla olay yayınlanır', async () => {
+    mockClient([
+      ['SELECT title, status FROM items', { rows: [{ title: 'Siyah cüzdan', status: 'acik' }] }],
+      ['SELECT name FROM users', { rowCount: 1, rows: [{ name: 'Ayşe Öğrenci' }] }],
+      ['INSERT INTO handovers', { rows: [{ id: 1, item_id: 5, receiver_id: 2, admin_id: 1 }] }],
+    ]);
+    const emitted = jest.fn();
+    events.on('item:handover', emitted);
+
+    await request(app).post('/api/items/5/handover').set(auth(admin)).send({ receiver_id: 2 });
+
+    events.off('item:handover', emitted);
+    expect(emitted).toHaveBeenCalledWith(
+      expect.objectContaining({ item_id: 5, title: 'Siyah cüzdan', receiver_name: 'Ayşe Öğrenci' })
+    );
   });
 });
