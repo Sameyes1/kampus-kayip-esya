@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../api'
 import { useAuth } from '../auth/useAuth'
+import HandoverForm from '../components/HandoverForm'
 import { formatDate, formatDateTime, STATUS_LABELS, TYPE_LABELS } from '../format'
 
 export default function ItemDetail() {
@@ -11,6 +12,7 @@ export default function ItemDetail() {
   const [result, setResult] = useState({ id: null, item: null, error: '' })
   const [actionError, setActionError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [version, setVersion] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -18,7 +20,7 @@ export default function ItemDetail() {
       .then((item) => { if (!cancelled) setResult({ id, item, error: '' }) })
       .catch((err) => { if (!cancelled) setResult({ id, item: null, error: err.message }) })
     return () => { cancelled = true }
-  }, [id])
+  }, [id, version])
 
   const loading = result.id !== id
   const { item, error } = result
@@ -82,6 +84,10 @@ export default function ItemDetail() {
           </p>
           {item.handover.note && <p className="hint">Not: {item.handover.note}</p>}
         </section>
+      )}
+
+      {user.role === 'admin' && item.status === 'acik' && (
+        <HandoverForm itemId={id} onDone={() => setVersion((v) => v + 1)} />
       )}
 
       {actionError && <p className="alert" role="alert">{actionError}</p>}
