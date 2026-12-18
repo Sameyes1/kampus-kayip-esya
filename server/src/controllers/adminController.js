@@ -69,8 +69,9 @@ function stream(req, res) {
     return [name, fn];
   });
 
-  // Aradaki proxy'ler bağlantıyı boşta sanıp kapatmasın diye periyodik "kalp atışı".
-  const heartbeat = setInterval(() => res.write(': ping\n\n'), 25000);
+  // Her 10 saniyede bir "ping" olayı gönderilir. İstemci bunu görmezse bağlantıyı ölü sayıp yeniler.
+  // (Yorum satırı olarak gönderilen ": ping" tarayıcıda JavaScript'e iletilmediği için yeterli olmuyordu.)
+  const heartbeat = setInterval(() => send('ping', {}), 10000);
   heartbeat.unref();
 
   // Bağlantı koptuğunda abonelikler temizlenir (bellek sızıntısı olmaz).
