@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict 9Blk86UTWjH0RmW40FohjbY8he2yKssJbC38tapa33Ft6TPRdi9q2T9fk7mox9G
 
 -- Dumped from database version 19.0
 -- Dumped by pg_dump version 19.0
@@ -418,5 +417,4 @@ ALTER TABLE ONLY public.items
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 9Blk86UTWjH0RmW40FohjbY8he2yKssJbC38tapa33Ft6TPRdi9q2T9fk7mox9G
 
