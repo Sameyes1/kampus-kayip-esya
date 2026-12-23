@@ -16,16 +16,17 @@ Kampüste kaybolan veya bulunan eşyaların ilan olarak yayınlandığı, aranab
 ## İçindekiler
 
 1. [Özellikler](#özellikler)
-2. [Kurulum ve çalıştırma](#kurulum-ve-çalıştırma)
-3. [Örnek kullanıcılar](#örnek-kullanıcılar)
-4. [Veritabanı](#veritabanı)
-5. [REST API](#rest-api)
-6. [Güvenlik önlemleri](#güvenlik-önlemleri)
-7. [Canlı yönetici panosu (SSE)](#canlı-yönetici-panosu-sse)
-8. [Testler](#testler)
-9. [Proje yapısı](#proje-yapısı)
-10. [Bilinen sınırlamalar](#bilinen-sınırlamalar)
-11. [Yapay zekâ aracı kullanımı](#yapay-zekâ-aracı-kullanımı)
+2. [Ekran görüntüleri](#ekran-görüntüleri)
+3. [Kurulum ve çalıştırma](#kurulum-ve-çalıştırma)
+4. [Örnek kullanıcılar](#örnek-kullanıcılar)
+5. [Veritabanı](#veritabanı)
+6. [REST API](#rest-api)
+7. [Güvenlik önlemleri](#güvenlik-önlemleri)
+8. [Canlı yönetici panosu (SSE)](#canlı-yönetici-panosu-sse)
+9. [Testler](#testler)
+10. [Proje yapısı](#proje-yapısı)
+11. [Bilinen sınırlamalar](#bilinen-sınırlamalar)
+12. [Yapay zekâ aracı kullanımı](#yapay-zekâ-aracı-kullanımı)
 
 ## Özellikler
 
@@ -38,6 +39,14 @@ Kampüste kaybolan veya bulunan eşyaların ilan olarak yayınlandığı, aranab
 - **Arayüz:** semantik HTML5, duyarlı (mobil → masaüstü) tasarım, klavye ile kullanılabilir formlar, açık/koyu tema geçişi.
 
 **Ekranlar:** giriş / kayıt · ilan listesi · ilan detayı · ilan ekleme/düzenleme · yönetici panosu.
+
+## Ekran görüntüleri
+
+| | |
+|---|---|
+| ![Giriş ekranı](docs/screenshots/01-giris.png)<br>**Giriş** | ![İlan listesi](docs/screenshots/02-liste.png)<br>**İlan listesi** (arama, filtre, sayfalama) |
+| ![İlan detayı](docs/screenshots/03-detay.png)<br>**İlan detayı** | ![Yönetici panosu](docs/screenshots/04-pano.png)<br>**Canlı yönetici panosu (SSE)** |
+| ![Açık tema](docs/screenshots/05-acik-tema.png)<br>**Açık tema** | |
 
 ## Kurulum ve çalıştırma
 
@@ -117,7 +126,16 @@ Yeni kayıtlar her zaman `user` rolüyle açılır. İstek gövdesinde `role` g�
 
 ## Veritabanı
 
-Şema `server/migrations/001_init.sql` dosyasındadır. `npm run migrate` komutu bu klasördeki `.sql` dosyalarını sırayla çalıştırır ve hangilerinin uygulandığını `schema_migrations` tablosunda tutar.
+Şema `server/migrations/001_init.sql` dosyasındadır. Veritabanının SQL metni olarak dökümü (şema + örnek veriler) `database/kayip_esya.sql` dosyasındadır. Veritabanını bu dosyayla da kurabilirsin:
+
+```powershell
+psql -U postgres -c "CREATE DATABASE kayip_esya;"
+psql -U postgres -d kayip_esya -f database/kayip_esya.sql
+```
+
+Bu yol `npm run migrate` ve `npm run seed` komutlarının yerine geçer, ikisini birlikte çalıştırmana gerek yoktur.
+
+`npm run migrate` komutu `server/migrations` klasöründeki `.sql` dosyalarını sırayla çalıştırır ve hangilerinin uygulandığını `schema_migrations` tablosunda tutar.
 
 ```
 users ──< items >── categories
